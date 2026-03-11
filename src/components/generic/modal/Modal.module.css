@@ -1,0 +1,112 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(8, 6, 18, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: var(--space-md);
+}
+
+.modal {
+  position: relative;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-accent);
+  clip-path: var(--clip-corner);
+  padding: var(--space-lg);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 201;
+  box-shadow: var(--glow-purple),
+              0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: scaleIn var(--transition-normal) ease both;
+}
+
+/* Scan line effect inside modal */
+.modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+  box-shadow: var(--glow-purple);
+  animation: scanLine 3s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Corner accent marks */
+.modal::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--color-accent-alt);
+  border-bottom: 2px solid var(--color-accent-alt);
+  box-shadow: var(--glow-cyan);
+  pointer-events: none;
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-glow);
+  z-index: 2;
+}
+
+.closeButton:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  box-shadow: 0 0 8px var(--color-danger),
+              0 0 24px var(--color-danger)40;
+}
+
+/* Full-screen sheet on very small phones */
+@media (max-width: 400px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-height: 85vh;
+    clip-path: none;
+    border-bottom: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    clip-path: var(--clip-corner-sm);
+  }
+}

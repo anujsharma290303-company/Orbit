@@ -1,0 +1,81 @@
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  padding-right: calc(var(--space-xl) + var(--space-sm));
+  font-family: var(--font-mono);
+  font-size: max(var(--text-md), 16px);
+  letter-spacing: 0.03em;
+  color: var(--color-text-primary);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  min-height: var(--touch-target);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-glow);
+}
+
+.input::placeholder {
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+.input:hover {
+  border-color: var(--color-accent);
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--glow-purple);
+}
+
+/* Typing cursor accent */
+.input:focus::placeholder {
+  opacity: 0.3;
+}
+
+.clearButton {
+  position: absolute;
+  right: var(--space-sm);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-glow);
+}
+
+.clearButton:hover {
+  color: var(--color-accent-alt);
+  border-color: var(--color-accent-alt);
+  box-shadow: var(--glow-cyan);
+}
+
+@media (max-width: 768px) {
+  .input {
+    font-size: max(var(--text-sm), 16px);
+  }
+}

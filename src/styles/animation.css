@@ -1,0 +1,87 @@
+/* ============================================================
+   animation.css — ORBIT Cosmic Sci-Fi Animations
+   ============================================================ */
+
+/* ── Shimmer skeleton ────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+/* ── Fade in up — list stagger ───────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scale in — card entrance ────────────────────────────── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Glitch text effect ──────────────────────────────────── */
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 98% 0); transform: translate(-2px, 0); }
+  10%  { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
+  20%  { clip-path: inset(60% 0 20% 0); transform: translate(-1px, 0); }
+  30%  { clip-path: inset(10% 0 80% 0); transform: translate(1px, 0); }
+  40%  { clip-path: inset(80% 0 5% 0);  transform: translate(-2px, 0); }
+  50%  { clip-path: inset(0 0 98% 0);   transform: translate(2px, 0); }
+  100% { clip-path: inset(0 0 98% 0);   transform: translate(0, 0); }
+}
+
+@keyframes glitchBase {
+  0%, 90%, 100% { transform: translate(0, 0); }
+  92%           { transform: translate(-1px, 0); }
+  94%           { transform: translate(1px, 0); }
+  96%           { transform: translate(-1px, 0); }
+}
+
+/* ── Glow pulse ──────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: var(--glow-sm); }
+  50%      { box-shadow: var(--glow-purple); }
+}
+
+/* ── Border scan line ────────────────────────────────────── */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0.4; }
+  100% { transform: translateY(400%);  opacity: 0; }
+}
+
+/* ── Utility glitch class ────────────────────────────────── */
+.glitch {
+  position: relative;
+  animation: glitchBase 4s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  animation: glitch 4s infinite;
+}
+
+.glitch::before {
+  color: var(--color-accent-alt);
+  animation-delay: 0.05s;
+}
+
+.glitch::after {
+  color: var(--color-accent);
+  animation-delay: 0.1s;
+}

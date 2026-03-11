@@ -1,0 +1,32 @@
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface)        20%,
+    var(--color-surface-raised) 40%,
+    var(--color-border)         50%,
+    var(--color-surface-raised) 60%,
+    var(--color-surface)        80%,
+    var(--color-surface-raised) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  display: block;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scan line overlay on skeleton */
+.shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0.4;
+  animation: scanLine 2s linear infinite;
+  pointer-events: none;
+}
